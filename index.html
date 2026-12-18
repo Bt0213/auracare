@@ -501,6 +501,25 @@
     }
 
     /* Right Hero Card — Quick OPD Overview */
+    .hero-photo-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .hero-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+
     .opd-card {
       background: var(--surface);
       border: 1px solid var(--line);
@@ -725,6 +744,67 @@
       }
     }
 
+    .dept-photo {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--bg-alt);
+      margin-bottom: 20px;
+    }
+
+    .dept-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .about-photo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-bottom: 44px;
+    }
+
+    @media (max-width: 720px) {
+      .about-photo-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .about-photo-card {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .about-photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .about-photo-cap {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 28px 18px 14px;
+      background: linear-gradient(180deg, transparent 0%, rgba(17, 36, 35, 0.86) 85%);
+      color: #FFFFFF;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
     .dept-aside strong {
       display: block;
       font-family: var(--font-display);
@@ -888,8 +968,9 @@
     }
 
     .doc-avatar {
-      width: 68px;
-      height: 68px;
+      position: relative;
+      width: 76px;
+      height: 76px;
       border-radius: 14px;
       background: var(--teal-soft);
       color: var(--teal-dark);
@@ -899,6 +980,19 @@
       font-size: 1.35rem;
       font-weight: 800;
       flex-shrink: 0;
+      overflow: hidden;
+      border: 1px solid var(--teal-line);
+    }
+
+    .doc-avatar img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+      z-index: 2;
+      display: block;
     }
 
     .doc-meta {
@@ -1412,7 +1506,11 @@
             </div>
           </div>
 
-          <div class="opd-card">
+          <div>
+            <div class="hero-photo-wrap">
+              <img src="images/clinic-hero.png" alt="Aura Care Clinic doctor consulting with a patient in a bright modern Indian polyclinic" width="960" height="600" fetchpriority="high" decoding="async" onerror="this.parentElement.style.display='none'" />
+            </div>
+            <div class="opd-card">
             <span class="kicker" style="margin-bottom:8px;">Patient Desk</span>
             <h3>OPD Hours &amp; Quick Info</h3>
             <p style="font-size:0.88rem; color:var(--ink-muted); margin-bottom:20px;">Walk-in care accepted. Pre-booked tokens are prioritized.</p>
@@ -1421,6 +1519,7 @@
             <div class="opd-row"><span>Pathology Lab</span><strong>7:30 AM – 12:30 PM</strong></div>
             <div class="opd-row"><span>Standard OPD Fee</span><strong style="color:var(--teal);">From ₹500</strong></div>
             <a href="#booking" class="btn btn-primary" style="width:100%;">Reserve OPD Slot →</a>
+          </div>
           </div>
         </div>
 
@@ -1492,6 +1591,17 @@
           <p class="sec-lead">Primary care, dental, skin, and certified diagnostics coordinated under one roof.</p>
         </div>
 
+        <div class="about-photo-grid reveal">
+          <div class="about-photo-card">
+            <img src="images/clinic-reception.png" alt="Aura Care Clinic reception lounge and medical team in clean teal and white interior" width="960" height="600" loading="lazy" decoding="async" onerror="this.parentElement.style.display='none'" />
+            <div class="about-photo-cap">Reception &amp; Care Team</div>
+          </div>
+          <div class="about-photo-card">
+            <img src="images/clinic-diagnostics.png" alt="Modern diagnostic pathology and physiotherapy rehabilitation suite at Aura Care Clinic" width="960" height="600" loading="lazy" decoding="async" onerror="this.parentElement.style.display='none'" />
+            <div class="about-photo-cap">Diagnostics &amp; Rehabilitation</div>
+          </div>
+        </div>
+
         <div class="grid-2" style="margin-bottom:56px;">
           <div class="reveal">
             <h3 style="font-size:1.35rem; color:var(--teal-dark); margin-bottom:18px;">Our Patient-First Approach</h3>
@@ -1537,7 +1647,7 @@
           <article class="doc-card reveal">
             <div>
               <div class="doc-head">
-                <div class="doc-avatar">AS</div>
+                <div class="doc-avatar">AS<img src="images/doctor-ananya.png" alt="Illustrative portrait of Dr. Ananya Sharma, MD General Medicine" width="300" height="300" loading="lazy" decoding="async" onerror="this.remove()" /></div>
                 <div>
                   <h3 style="font-size:1.12rem; margin-bottom:4px;">Dr. Ananya Sharma</h3>
                   <small style="color:var(--teal); font-weight:600;">MBBS, MD · General Medicine</small>
@@ -1552,7 +1662,7 @@
           <article class="doc-card reveal">
             <div>
               <div class="doc-head">
-                <div class="doc-avatar">PN</div>
+                <div class="doc-avatar">PN<img src="images/doctor-pranav.png" alt="Illustrative portrait of Dr. Pranav Nair, MDS Dental and Implants" width="300" height="300" loading="lazy" decoding="async" onerror="this.remove()" /></div>
                 <div>
                   <h3 style="font-size:1.12rem; margin-bottom:4px;">Dr. Pranav Nair</h3>
                   <small style="color:var(--teal); font-weight:600;">BDS, MDS · Dental &amp; Implants</small>
@@ -1567,7 +1677,7 @@
           <article class="doc-card reveal">
             <div>
               <div class="doc-head">
-                <div class="doc-avatar">RD</div>
+                <div class="doc-avatar">RD<img src="images/doctor-riya.png" alt="Illustrative portrait of Dr. Riya Deshmukh, DDVL Dermatology" width="300" height="300" loading="lazy" decoding="async" onerror="this.remove()" /></div>
                 <div>
                   <h3 style="font-size:1.12rem; margin-bottom:4px;">Dr. Riya Deshmukh</h3>
                   <small style="color:var(--teal); font-weight:600;">MBBS, DDVL · Skin &amp; Laser</small>
@@ -1782,6 +1892,13 @@
     const WA_NUM = "918594822012";
     const LOG_KEY = "auracare_logs_v4";
 
+    const DEPT_PHOTOS = {
+      general: "images/dept-general.png",
+      dental: "images/dept-dental.png",
+      skin: "images/dept-skin.png",
+      lab: "images/dept-lab.png"
+    };
+
     const DEPTS = {
       general: { title: "General Medicine & Family OPD", fee: "₹500", sub: "Per consultation · 7-day follow-up ₹200", desc: "Preventive and acute care for adults and seniors including viral fevers, diabetes, hypertension, thyroid, and routine annual checkups.", bullets: ["BP & random blood sugar screening included", "Clear digital prescription with follow-up date", "Chronic care tracking for diabetes & thyroid", "Same-day escalation to in-house diagnostics"] },
       dental: { title: "Painless Dental & Implant Care", fee: "₹600", sub: "Consult + digital X-ray assessment", desc: "Gentle restorative and cosmetic dentistry using Class-B autoclave sterilization and rotary single-sitting root canal equipment.", bullets: ["Ultrasonic scaling & polishing", "Single-sitting RCT & ceramic crowns", "Cosmetic veneers, whitening & aligners", "Pediatric-friendly gentle chairside care"] },
@@ -1845,6 +1962,7 @@
           <ul class="dept-list">${d.bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul>
         </div>
         <div class="dept-aside">
+          ${DEPT_PHOTOS[key] ? `<div class="dept-photo"><img src="${esc(DEPT_PHOTOS[key])}" alt="${esc(d.title)} facility" width="800" height="600" loading="lazy" decoding="async" onerror="this.parentElement.style.display='none'"></div>` : ""}
           <small style="font-size:0.7rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--ink-muted);">Starting Fee</small>
           <strong>${esc(d.fee)}</strong>
           <p style="font-size:0.84rem; color:var(--ink-muted); margin-bottom:22px;">${esc(d.sub)}</p>
